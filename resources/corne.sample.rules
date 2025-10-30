@@ -1,0 +1,11 @@
+# Put this file into /etc/udev/rules.d
+#
+# Use device info to get attributes and change accordingly:
+# productName: corne
+# vendorId:    0x1234 Unknown vendor
+# productId:   0x0001 (1)
+#
+# After that, you might have to run:
+# sudo udevadm control --reload-rules
+SUBSYSTEM=="usb", ATTR{idVendor}=="1234", ATTR{idProduct}=="0001", MODE="0660", GROUP="plugdev", TAG+="uaccess", TAG+="udev-acl", SYMLINK+="corne%n"
+KERNEL=="hidraw*", ATTRS{idVendor}=="1234", ATTRS{idProduct}=="0001", MODE="0660", GROUP="plugdev", TAG+="uaccess", TAG+="udev-acl"

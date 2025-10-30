@@ -1,0 +1,6 @@
+{
+  "custom/qmk_layer": {
+    "exec": "/path/to/handlers/scripts/waybar_module.py",
+    "format": "<span font_size='11pt'>🎹</span> {}"
+  }
+}

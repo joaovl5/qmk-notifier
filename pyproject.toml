@@ -1,0 +1,45 @@
+[project]
+name = "os-ext"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "hid>=1.0.8",
+  "loguru>=0.7.3",
+  "pydantic>=2.12.3",
+  "pydantic-settings>=2.11.0",
+  "rich>=14.2.0",
+]
+
+[project.scripts]
+qmk_notifier = "qmk_notifier.app:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+skip-excluded-dirs = true
+directory = "build_output"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/qmk_notifier"]
+
+[tool.hatch.build.targets.sdist]
+formats = ["zip"]
+include = ["src/"]
+exclude = [".venv", ".git", "*.pyc", "**/__pycache__"]
+
+# Type checking
+[tool.basedpyright]
+analyzeUnannotatedFunctions = false
+reportExplicitAny = false
+reportAny = false
+reportUnknownMemberType = false
+reportUnknownParameterType = false
+reportUnknownArgumentType = false
+reportMissingParameterType = false
+reportImplicitOverride = false
+reportMissingTypeStubs = false
+reportUnknownVariableType = false
+reportMissingSuperCall = false
+reportImplicitStringConcatenation = false

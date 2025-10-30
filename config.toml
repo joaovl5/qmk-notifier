@@ -1,0 +1,24 @@
+[hid]
+vendor_id = 0x4653
+product_id = 0x0001
+
+
+[[layers]]
+id = 0
+name = "alpha"
+
+[[layers]]
+id = 1
+name = "nav"
+
+[[layers]]
+id = 2
+name = "num"
+
+[[layers]]
+id = 3
+name = "nav_vim"
+
+[[layers]]
+id = 4
+name = "fun"
